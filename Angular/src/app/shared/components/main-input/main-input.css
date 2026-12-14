@@ -1,0 +1,39 @@
+label {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text);
+  margin-top: 14px;
+  margin-bottom: 6px;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid #FBDDE9;
+  background-color: #FFF8FA;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  border-radius: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+input:focus {
+  background-color: var(--white);
+  border-color: var(--pink-dark);
+  box-shadow: 0 0 0 3px rgba(227, 116, 163, 0.16);
+}
+
+input::placeholder {
+  color: var(--muted);
+}
+
+.input-alert {
+  display: block;
+  margin-top: 4px;
+  color: #D94B70;
+  font-size: 12px;
+  font-weight: 600;
+}

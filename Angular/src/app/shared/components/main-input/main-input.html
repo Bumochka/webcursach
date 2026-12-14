@@ -1,0 +1,11 @@
+<label>{{ title }}</label>
+<input
+  [type]="type_input"
+  [placeholder]="placeholder"
+  [formControl]="control"
+/>
+@if (alert && (control.touched || control.dirty)) {
+  <div>
+    <span class="input-alert">{{ alert }}</span>
+  </div>
+}

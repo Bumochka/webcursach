@@ -1,0 +1,42 @@
+<div class="form-container">
+  <span class="form-title">Вход в магазин</span>
+
+  @if (successMessage()) {
+    <div class="success-msg">{{ successMessage() }}</div>
+  }
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <main-input
+      [title]="'Email:'"
+      [type_input]="'email'"
+      [placeholder]="'test@c-play.ru'"
+      [control]="loginForm.controls.email"
+      [alert]="emailError()"
+    />
+
+    <main-input
+      [title]="'Пароль:'"
+      [type_input]="'password'"
+      [placeholder]="'123456'"
+      [control]="loginForm.controls.password"
+      [alert]="passwordError()"
+    />
+
+    @if (attentionMessage()) {
+      <div class="alert-back">
+        <span class="alert">{{ attentionMessage() }}</span>
+      </div>
+    }
+
+    <main-button
+      [type_button]="'submit'"
+      [title]="'Войти'"
+      [type_css]="true"
+    />
+  </form>
+
+  <span class="auth-switch">
+    Нет аккаунта?
+    <a routerLink="/register">Зарегистрироваться</a>
+  </span>
+</div>

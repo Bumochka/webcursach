@@ -1,0 +1,140 @@
+.breadcrumbs {
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+.product-top {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.product-cover {
+  width: 340px;
+  border-radius: 18px;
+  box-shadow: 0 12px 28px rgba(227, 116, 163, 0.22);
+}
+
+.product-badges .badge {
+  margin-right: 8px;
+}
+
+.product-info h1 {
+  font-size: 36px;
+  margin: 12px 0 6px;
+}
+
+.rating {
+  color: #E9A13B;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.product-desc-short {
+  margin-bottom: 18px;
+}
+
+.product-price {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.price-old {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.price-big {
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.discount {
+  background: var(--mint);
+  color: #2E7D52;
+  font-weight: 800;
+  border-radius: 12px;
+  padding: 3px 12px;
+}
+
+.product-buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 14px;
+}
+
+.info-block {
+  margin-top: 45px;
+}
+
+.info-block h2 {
+  font-size: 24px;
+  margin-bottom: 14px;
+}
+
+.feature-list {
+  list-style: none;
+}
+
+.feature-list li {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 12px 18px;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 12px rgba(227, 116, 163, 0.1);
+}
+
+.screenshots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.screenshots img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.requirements {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(227, 116, 163, 0.1);
+}
+
+.requirements td {
+  padding: 12px 18px;
+  border-bottom: 1px solid #FBDDE9;
+}
+
+.requirements td:first-child {
+  font-weight: 700;
+  width: 200px;
+}
+
+@media (max-width: 800px) {
+  .product-top {
+    flex-direction: column;
+  }
+
+  .product-cover {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .screenshots {
+    grid-template-columns: 1fr;
+  }
+}

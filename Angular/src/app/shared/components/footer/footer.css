@@ -1,0 +1,42 @@
+.footer {
+  background: #FBE1EC;
+  margin-top: 30px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+  padding-top: 35px;
+  padding-bottom: 25px;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-col h4 {
+  margin-bottom: 10px;
+}
+
+.footer-col a {
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.footer-col a:hover {
+  color: var(--pink-dark);
+}
+
+.footer-text {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.footer-bottom {
+  padding-bottom: 20px;
+  color: var(--muted);
+  font-size: 14px;
+}

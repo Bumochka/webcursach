@@ -1,0 +1,23 @@
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="logo">C-play</p>
+      <p class="footer-text">Маленький магазин больших игр.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Разделы</h4>
+      <a routerLink="/">Главная</a>
+      <a routerLink="/catalog">Каталог</a>
+      @if (authService.isAdmin()) {
+        <a routerLink="/manage">Управление играми</a>
+      }
+    </div>
+    <div class="footer-col">
+      <h4>Контакты</h4>
+      <a href="mailto:Cplay@C-play.ru">Cplay@C-play.ru</a>
+      <a href="tel:+78950001122">+7 895 000-11-22</a>
+      <p class="footer-text">Ежедневно с 8:00 до 23:00</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">© 2026 C-play</div>
+</footer>

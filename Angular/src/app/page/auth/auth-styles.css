@@ -1,0 +1,73 @@
+.form-title {
+  display: block;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.auth-switch {
+  display: block;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.auth-switch a {
+  color: var(--pink-dark);
+  font-weight: 700;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+.alert {
+  font-size: 13px;
+  font-weight: 600;
+  color: #D94B70;
+  text-align: center;
+}
+
+.alert-back {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+}
+
+.success-msg {
+  background: var(--mint);
+  color: #2E7D52;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.checkbox-row input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--pink-dark);
+  cursor: pointer;
+}
+
+.input-alert {
+  display: block;
+  margin-top: 4px;
+  color: #D94B70;
+  font-size: 12px;
+  font-weight: 600;
+}

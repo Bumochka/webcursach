@@ -1,0 +1,108 @@
+<section class="section">
+  <div class="container">
+    @if (loading()) {
+      <p class="page-subtitle">Загружаем информацию об игре...</p>
+    } @else if (error() || !game()) {
+      <h1 class="section-title">{{ error() || 'Игра не найдена' }}</h1>
+      <a routerLink="/catalog" class="btn btn-outline">Вернуться в каталог</a>
+    } @else {
+      @let item = game()!;
+
+      <p class="breadcrumbs">
+        <a routerLink="/">Главная</a> /
+        <a routerLink="/catalog">Каталог</a> /
+        {{ item.title }}
+      </p>
+
+      <div class="product-top">
+        <img [src]="item.image" [alt]="'Обложка ' + item.title" class="product-cover">
+
+        <div class="product-info">
+          <div class="product-badges">
+            <span
+              class="badge"
+              [class.badge-lavender]="item.genre === 'adventure'"
+              [class.badge-mint]="item.genre === 'puzzle'"
+            >
+              {{ gamesService.getGenreLabel(item.genre, item.genreLabel) }}
+            </span>
+            @if (item.ageRating) {
+              <span class="badge badge-mint">{{ item.ageRating }}</span>
+            }
+            @if (item.mode) {
+              <span class="badge badge-lavender">{{ item.mode }}</span>
+            }
+          </div>
+
+          <h1>{{ item.title }}</h1>
+
+          <p class="rating">
+            ★ {{ item.rating ?? 4.8 }} · {{ (item.reviewsCount ?? 0) | number:'1.0-0' }} отзывов
+          </p>
+
+          <p class="product-desc-short">{{ item.shortDesc }}</p>
+
+          <div class="product-price">
+            @if (item.oldPrice) {
+              <span class="price-old">{{ item.oldPrice | currency:'RUB':'symbol-narrow':'1.0-0' }}</span>
+            }
+            <span class="price-big">{{ item.price | currency:'RUB':'symbol-narrow':'1.0-0' }}</span>
+            @if (item.discount) {
+              <span class="discount">-{{ item.discount }}%</span>
+            }
+          </div>
+
+          <div class="product-buttons">
+            <button type="button" class="btn" (click)="addToCart()">
+              {{ cartService.isInCart(item.id) ? 'В корзине ✓' : 'В корзину' }}
+            </button>
+            <button type="button" class="btn btn-outline" (click)="toggleFavorite()">
+              {{ favoritesService.isFavorite(item.id) ? '♥ В избранном' : '♡ В избранное' }}
+            </button>
+          </div>
+
+          <p class="note">Ключ активации придёт на почту сразу после оплаты.</p>
+        </div>
+      </div>
+
+      <div class="info-block">
+        <h2>Описание</h2>
+        <p>{{ item.description }}</p>
+      </div>
+
+      @if (item.features?.length) {
+        <div class="info-block">
+          <h2>Что вас ждёт</h2>
+          <ul class="feature-list">
+            @for (feat of item.features; track feat) {
+              <li>{{ feat }}</li>
+            }
+          </ul>
+        </div>
+      }
+
+      @if (item.screenshots?.length) {
+        <div class="info-block">
+          <h2>Скриншоты</h2>
+          <div class="screenshots">
+            @for (shot of item.screenshots; track shot) {
+              <img [src]="shot" alt="Скриншот игры">
+            }
+          </div>
+        </div>
+      }
+
+      @if (item.requirements) {
+        <div class="info-block">
+          <h2>Системные требования</h2>
+          <table class="requirements">
+            <tr><td>ОС</td><td>{{ item.requirements.os }}</td></tr>
+            <tr><td>Процессор</td><td>{{ item.requirements.cpu }}</td></tr>
+            <tr><td>Оперативная память</td><td>{{ item.requirements.ram }}</td></tr>
+            <tr><td>Место на диске</td><td>{{ item.requirements.disk }}</td></tr>
+          </table>
+        </div>
+      }
+    }
+  </div>
+</section>

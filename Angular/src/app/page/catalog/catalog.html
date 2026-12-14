@@ -1,0 +1,75 @@
+<section class="section">
+  <div class="container">
+    <h1 class="section-title">Каталог игр</h1>
+    <p class="page-subtitle">Небольшая подборка наших любимых игр.</p>
+
+    <div class="filters">
+      <button
+        type="button"
+        class="filter-btn"
+        [class.active]="selectedGenre() === 'all'"
+        (click)="setGenre('all')"
+      >
+        Все
+      </button>
+      <button
+        type="button"
+        class="filter-btn"
+        [class.active]="selectedGenre() === 'sim'"
+        (click)="setGenre('sim')"
+      >
+        Симуляторы
+      </button>
+      <button
+        type="button"
+        class="filter-btn"
+        [class.active]="selectedGenre() === 'adventure'"
+        (click)="setGenre('adventure')"
+      >
+        Приключения
+      </button>
+      <button
+        type="button"
+        class="filter-btn"
+        [class.active]="selectedGenre() === 'puzzle'"
+        (click)="setGenre('puzzle')"
+      >
+        Головоломки
+      </button>
+    </div>
+
+    @if (gamesService.loading()) {
+      <p class="page-subtitle">Загружаем каталог...</p>
+    } @else if (gamesService.error()) {
+      <p class="error-text">{{ gamesService.error() }}</p>
+    } @else if (filteredGames().length === 0) {
+      <p class="page-subtitle">Игры в этом жанре не найдены.</p>
+    } @else {
+      <div class="grid">
+        @for (game of filteredGames(); track game.id) {
+          <div class="card">
+            <a [routerLink]="['/game', game.id]">
+              <img [src]="game.image" [alt]="game.title">
+            </a>
+            <div class="card-body">
+              <span
+                class="badge"
+                [class.badge-lavender]="game.genre === 'adventure'"
+                [class.badge-mint]="game.genre === 'puzzle'"
+              >
+                {{ gamesService.getGenreLabel(game.genre, game.genreLabel) }}
+              </span>
+              <h3>
+                <a [routerLink]="['/game', game.id]">{{ game.title }}</a>
+              </h3>
+              <div class="card-bottom">
+                <span class="price">{{ game.price | currency:'RUB':'symbol-narrow':'1.0-0' }}</span>
+                <a [routerLink]="['/game', game.id]" class="btn btn-small">Подробнее</a>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>

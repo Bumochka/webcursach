@@ -1,0 +1,65 @@
+<div class="form-container">
+  <span class="form-title">Регистрация</span>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <main-input
+      [title]="'Введите имя'"
+      [type_input]="'text'"
+      [placeholder]="'Игрок'"
+      [control]="registerForm.controls.name"
+      [alert]="nameError()"
+    />
+
+    <main-input
+      [title]="'Email'"
+      [type_input]="'email'"
+      [placeholder]="'example@mail.ru'"
+      [control]="registerForm.controls.email"
+      [alert]="emailError()"
+    />
+
+    <main-input
+      [title]="'Пароль'"
+      [type_input]="'password'"
+      [placeholder]="'Минимум 6 символов'"
+      [control]="registerForm.controls.password"
+      [alert]="passwordError()"
+    />
+
+    <main-input
+      [title]="'Подтвердите пароль'"
+      [type_input]="'password'"
+      [placeholder]="'Повторите пароль'"
+      [control]="registerForm.controls.confirmPassword"
+      [alert]="confirmPasswordError()"
+    />
+
+    <label class="checkbox-row">
+      <input type="checkbox" formControlName="agree" />
+      <span>Я согласен с правилами магазина C-play</span>
+    </label>
+    @if (
+      registerForm.controls.agree.invalid &&
+      (registerForm.controls.agree.touched || registerForm.controls.agree.dirty)
+    ) {
+      <span class="input-alert">Необходимо согласиться с правилами</span>
+    }
+
+    @if (errorMessage()) {
+      <div class="alert-back">
+        <span class="alert">{{ errorMessage() }}</span>
+      </div>
+    }
+
+    <main-button
+      [type_button]="'submit'"
+      [title]="'Зарегистрироваться'"
+      [type_css]="true"
+    />
+  </form>
+
+  <span class="auth-switch">
+    Есть аккаунт?
+    <a routerLink="/login">Войти</a>
+  </span>
+</div>
