@@ -85,8 +85,8 @@
         <div class="info-block">
           <h2>Скриншоты</h2>
           <div class="screenshots">
-            @for (shot of item.screenshots; track shot) {
-              <img [src]="shot" alt="Скриншот игры">
+            @for (shot of item.screenshots; track shot; let index = $index) {
+              <img [src]="shot" [alt]="item.title + ' — скриншот ' + (index + 1)" loading="lazy">
             }
           </div>
         </div>
@@ -94,7 +94,7 @@
 
       @if (item.requirements) {
         <div class="info-block">
-          <h2>Системные требования</h2>
+          <h2>Минимальные системные требования (Windows)</h2>
           <table class="requirements">
             <tr><td>ОС</td><td>{{ item.requirements.os }}</td></tr>
             <tr><td>Процессор</td><td>{{ item.requirements.cpu }}</td></tr>

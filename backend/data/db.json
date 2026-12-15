@@ -40,12 +40,12 @@
         "5. Кооператив на 4 игроков — стройте ферму вместе"
       ],
       "screenshots": [
-        "/images/shot1.jpg",
-        "/images/shot2.jpg",
-        "/images/shot3.jpg"
+        "/images/screenshots/413150/1.jpg",
+        "/images/screenshots/413150/2.jpg",
+        "/images/screenshots/413150/3.jpg"
       ],
       "requirements": {
-        "os": "Windows 7 и новее / macOS / Linux",
+        "os": "Windows Vista и новее",
         "cpu": "2 ГГц, два ядра",
         "ram": "2 ГБ",
         "disk": "500 МБ"
@@ -74,12 +74,12 @@
         "4. Живой мир с фестивалями и случайными событиями"
       ],
       "screenshots": [
-        "/images/shot1.jpg",
-        "/images/shot2.jpg",
-        "/images/shot3.jpg"
+        "/images/screenshots/1222670/1.jpg",
+        "/images/screenshots/1222670/2.jpg",
+        "/images/screenshots/1222670/3.jpg"
       ],
       "requirements": {
-        "os": "Windows 10 (64-bit)",
+        "os": "Windows 10 (64-бит)",
         "cpu": "Intel Core i3 3.3 ГГц",
         "ram": "4 ГБ",
         "disk": "26 ГБ"
@@ -105,12 +105,12 @@
         "3. Нелинейные диалоги и несколько концовок для каждого гостя"
       ],
       "screenshots": [
-        "/images/shot1.jpg",
-        "/images/shot2.jpg",
-        "/images/shot3.jpg"
+        "/images/screenshots/914800/1.jpg",
+        "/images/screenshots/914800/2.jpg",
+        "/images/screenshots/914800/3.jpg"
       ],
       "requirements": {
-        "os": "Windows 7 и новее",
+        "os": "Windows 7 SP1 и новее",
         "cpu": "2.4 ГГц",
         "ram": "2 ГБ",
         "disk": "600 МБ"
@@ -136,9 +136,9 @@
         "3. Развитие фермы, лаборатория гаджетов и рынок плортов"
       ],
       "screenshots": [
-        "/images/shot1.jpg",
-        "/images/shot2.jpg",
-        "/images/shot3.jpg"
+        "/images/screenshots/433340/1.jpg",
+        "/images/screenshots/433340/2.jpg",
+        "/images/screenshots/433340/3.jpg"
       ],
       "requirements": {
         "os": "Windows 7 и новее",
@@ -169,12 +169,12 @@
         "3. Ремесло, кулинария, фермерство и платформенные испытания"
       ],
       "screenshots": [
-        "/images/shot1.jpg",
-        "/images/shot2.jpg",
-        "/images/shot3.jpg"
+        "/images/screenshots/972660/1.jpg",
+        "/images/screenshots/972660/2.jpg",
+        "/images/screenshots/972660/3.jpg"
       ],
       "requirements": {
-        "os": "Windows 7 SP1 (64-bit)",
+        "os": "Windows 7 SP1 (64-бит)",
         "cpu": "Dual Core 3.0 ГГц",
         "ram": "4 ГБ",
         "disk": "7 ГБ"
@@ -200,12 +200,12 @@
         "3. Забавные мини-квесты и рыбалка с другими путешественниками"
       ],
       "screenshots": [
-        "/images/shot1.jpg",
-        "/images/shot2.jpg",
-        "/images/shot3.jpg"
+        "/images/screenshots/1055540/1.jpg",
+        "/images/screenshots/1055540/2.jpg",
+        "/images/screenshots/1055540/3.jpg"
       ],
       "requirements": {
-        "os": "Windows 7 и новее",
+        "os": "Windows 7 SP1 и новее",
         "cpu": "Intel или AMD 2 ГГц",
         "ram": "2 ГБ",
         "disk": "400 МБ"
@@ -233,12 +233,12 @@
         "3. Бесплатный Friend's Pass для приглашения второго игрока"
       ],
       "screenshots": [
-        "/images/shot1.jpg",
-        "/images/shot2.jpg",
-        "/images/shot3.jpg"
+        "/images/screenshots/1426210/1.jpg",
+        "/images/screenshots/1426210/2.jpg",
+        "/images/screenshots/1426210/3.jpg"
       ],
       "requirements": {
-        "os": "Windows 8.1 / 10 (64-bit)",
+        "os": "Windows 8.1 / Windows 10 (64-бит)",
         "cpu": "Intel Core i3-2100T",
         "ram": "8 ГБ",
         "disk": "50 ГБ"
@@ -264,12 +264,12 @@
         "3. Приятный тактильный звук каждого поставленного предмета"
       ],
       "screenshots": [
-        "/images/shot1.jpg",
-        "/images/shot2.jpg",
-        "/images/shot3.jpg"
+        "/images/screenshots/1135690/1.jpg",
+        "/images/screenshots/1135690/2.jpg",
+        "/images/screenshots/1135690/3.jpg"
       ],
       "requirements": {
-        "os": "Windows 7 SP1+",
+        "os": "Windows 7 SP1 и новее (64-бит)",
         "cpu": "SSE2 instruction set support",
         "ram": "2 ГБ",
         "disk": "1 ГБ"
@@ -295,12 +295,12 @@
         "3. Полноценный кооперативный режим с отдельными уровнями"
       ],
       "screenshots": [
-        "/images/shot1.jpg",
-        "/images/shot2.jpg",
-        "/images/shot3.jpg"
+        "/images/screenshots/620/1.jpg",
+        "/images/screenshots/620/2.jpg",
+        "/images/screenshots/620/3.jpg"
       ],
       "requirements": {
-        "os": "Windows 7 и новее",
+        "os": "Windows XP / Vista / 7",
         "cpu": "Dual Core 2.0 ГГц",
         "ram": "2 ГБ",
         "disk": "8 ГБ"
