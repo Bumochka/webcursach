@@ -1,5 +1,5 @@
 import { Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
-import { GameDbRecord, UserDbRecord } from './models';
+import { GameDbRecord, OrderDbRecord, UserDbRecord } from './models';
 
 @Injectable()
 export class DatabaseService {
@@ -122,5 +122,60 @@ export class DatabaseService {
     }
 
     return { message: 'deleted', id };
+  }
+
+  public async getCart(userId: string): Promise<GameDbRecord[]> {
+    const res = await fetch(`${this.jsonServerIP}/carts/${encodeURIComponent(userId)}`)
+    if (res.status === 404) {
+      return [];
+    }
+    const data = (await res.json() as {id: string; items: GameDbRecord[]});
+    return data.items ?? [];
+  }
+
+  public async saveCart(userId: string, items: GameDbRecord[]): Promise<GameDbRecord[]> {
+    const body = JSON.stringify({ id: userId, items });
+    const headers = {'Content-Type': 'application/json'};
+
+    let res = await fetch(`${this.jsonServerIP}/carts/${encodeURIComponent(userId)}`, {
+      method: 'PUT',
+      headers,
+      body,
+    });
+
+    if (res.status === 404) {
+      res=await fetch(`${this.jsonServerIP}/carts`, {
+        method: 'POST',
+        headers,
+        body,
+      });
+    }
+    return items;
+  }
+
+  public async getOrders(): Promise<OrderDbRecord[]> {
+    const response = await fetch(`${this.jsonServerIP}/orders`);
+
+    if (!response.ok) {
+      throw new InternalServerErrorException(`Ошибка базы данных: ${response.status}`);
+    }
+
+    return (await response.json()) as OrderDbRecord[];
+  }
+
+  public async createOrder(order: OrderDbRecord): Promise<OrderDbRecord> {
+    const response = await fetch(`${this.jsonServerIP}/orders`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(order),
+    });
+
+    if (!response.ok) {
+      throw new InternalServerErrorException(`Ошибка базы данных: ${response.status}`);
+    }
+
+    return (await response.json()) as OrderDbRecord;
   }
 }

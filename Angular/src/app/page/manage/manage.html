@@ -1,248 +1,325 @@
 <section class="section">
   <div class="container">
-    <h1 class="section-title">Управление играми</h1>
-    <p class="page-subtitle">Добавляйте, редактируйте и удаляйте игры в магазине C-play.</p>
+    <h1 class="section-title">Панель администратора</h1>
+    <p class="page-subtitle">Управление каталогом игр и просмотр заказов покупателей.</p>
 
-    <div class="manage-card">
-      <h2>{{ editingId() ? 'Редактировать игру' : 'Добавить игру' }}</h2>
+    <div class="tabs">
+      <button
+        type="button"
+        class="tab-btn"
+        [class.active]="activeTab() === 'games'"
+        (click)="setTab('games')"
+      >
+        Игры ({{ gamesService.games().length }})
+      </button>
+      <button
+        type="button"
+        class="tab-btn"
+        [class.active]="activeTab() === 'orders'"
+        (click)="setTab('orders')"
+      >
+        Заказы покупателей ({{ orders().length }})
+      </button>
+    </div>
 
-      @if (successMessage()) {
-        <div class="alert-success">{{ successMessage() }}</div>
-      }
+    @if (activeTab() === 'games') {
+      <div class="manage-card">
+        <h2>{{ editingId() ? 'Редактировать игру' : 'Добавить игру' }}</h2>
 
-      @if (actionError()) {
-        <div class="alert-error">{{ actionError() }}</div>
-      }
+        @if (successMessage()) {
+          <div class="alert-success">{{ successMessage() }}</div>
+        }
 
-      <form #gameForm="ngForm" (ngSubmit)="onSubmit(gameForm)" class="game-form">
-        <div class="form-grid">
-          <div class="field">
-            <label for="title">Название игры</label>
-            <input
-              id="title"
-              type="text"
-              name="title"
-              [(ngModel)]="formModel.title"
-              #titleCtrl="ngModel"
-              required
-              minlength="2"
-              placeholder="Например: Hollow Knight"
-            />
-            @if (titleCtrl.invalid && (titleCtrl.touched || gameForm.submitted)) {
-              <span class="field-error">Введите название (минимум 2 символа)</span>
-            }
-          </div>
+        @if (actionError()) {
+          <div class="alert-error">{{ actionError() }}</div>
+        }
 
-          <div class="field">
-            <label for="genre">Жанр</label>
-            <select id="genre" name="genre" [(ngModel)]="formModel.genre" required>
-              <option value="sim">Симулятор</option>
-              <option value="adventure">Приключение</option>
-              <option value="puzzle">Головоломка</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="price">Цена (₽)</label>
-            <input
-              id="price"
-              type="number"
-              name="price"
-              [(ngModel)]="formModel.price"
-              #priceCtrl="ngModel"
-              required
-              min="1"
-              placeholder="399"
-            />
-            @if (priceCtrl.invalid && (priceCtrl.touched || gameForm.submitted)) {
-              <span class="field-error">Укажите цену больше 0</span>
-            }
-          </div>
-
-          <div class="field">
-            <label for="ageRating">Возрастное ограничение</label>
-            <select id="ageRating" name="ageRating" [(ngModel)]="formModel.ageRating" required>
-              <option value="0+">0+</option>
-              <option value="6+">6+</option>
-              <option value="12+">12+</option>
-              <option value="16+">16+</option>
-              <option value="18+">18+</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="image">Картинка (путь в /images/...)</label>
-          <input
-            id="image"
-            type="text"
-            name="image"
-            list="game-images"
-            [(ngModel)]="formModel.image"
-            #imageCtrl="ngModel"
-            required
-            placeholder="/images/stardew.jpg"
-          />
-          <datalist id="game-images">
-            <option value="/images/stardew.jpg"></option>
-            <option value="/images/sims4.jpg"></option>
-            <option value="/images/coffeetalk.jpg"></option>
-            <option value="/images/slime.jpg"></option>
-            <option value="/images/spiritfarer.jpg"></option>
-            <option value="/images/shorthike.jpg"></option>
-            <option value="/images/ittakestwo.jpg"></option>
-            <option value="/images/unpacking.jpg"></option>
-            <option value="/images/portal2.jpg"></option>
-          </datalist>
-          @if (imageCtrl.invalid && (imageCtrl.touched || gameForm.submitted)) {
-            <span class="field-error">Укажите путь к обложке</span>
-          }
-        </div>
-
-        <div class="field">
-          <label for="shortDesc">Короткое описание</label>
-          <input
-            id="shortDesc"
-            type="text"
-            name="shortDesc"
-            [(ngModel)]="formModel.shortDesc"
-            #shortDescCtrl="ngModel"
-            required
-            minlength="10"
-            placeholder="Пара предложений для карточки игры"
-          />
-          @if (shortDescCtrl.invalid && (shortDescCtrl.touched || gameForm.submitted)) {
-            <span class="field-error">Короткое описание должно быть не менее 10 символов</span>
-          }
-        </div>
-
-        <div class="field">
-          <label for="description">Полное описание</label>
-          <textarea
-            id="description"
-            name="description"
-            rows="3"
-            [(ngModel)]="formModel.description"
-            #descCtrl="ngModel"
-            required
-            minlength="10"
-            placeholder="Подробное описание сюжета и особенностей"
-          ></textarea>
-          @if (descCtrl.invalid && (descCtrl.touched || gameForm.submitted)) {
-            <span class="field-error">Полное описание должно быть не менее 10 символов</span>
-          }
-        </div>
-
-        <div class="field">
-          <label for="featuresText">Что вас ждёт (каждый пункт с новой строки)</label>
-          <textarea
-            id="featuresText"
-            name="featuresText"
-            rows="3"
-            [(ngModel)]="formModel.featuresText"
-            placeholder="1. Открытый мир&#10;2. Кооператив на двоих"
-          ></textarea>
-        </div>
-
-        <div class="field">
-          <label for="screenshotsText">Скриншоты (пути с новой строки или через запятую)</label>
-          <textarea
-            id="screenshotsText"
-            name="screenshotsText"
-            rows="2"
-            [(ngModel)]="formModel.screenshotsText"
-            placeholder="/images/shot1.jpg&#10;/images/shot2.jpg"
-          ></textarea>
-        </div>
-
-        <div class="req-block">
-          <span class="req-title">Системные требования</span>
+        <form #gameForm="ngForm" (ngSubmit)="onSubmit(gameForm)" class="game-form">
           <div class="form-grid">
             <div class="field">
-              <label for="reqOs">ОС</label>
-              <input id="reqOs" type="text" name="reqOs" [(ngModel)]="formModel.reqOs" placeholder="Windows 10" />
+              <label for="title">Название игры</label>
+              <input
+                id="title"
+                type="text"
+                name="title"
+                [(ngModel)]="formModel.title"
+                #titleCtrl="ngModel"
+                required
+                minlength="2"
+                placeholder="Например: Hollow Knight"
+              />
+              @if (titleCtrl.invalid && (titleCtrl.touched || gameForm.submitted)) {
+                <span class="field-error">Введите название (минимум 2 символа)</span>
+              }
             </div>
+
             <div class="field">
-              <label for="reqCpu">Процессор</label>
-              <input id="reqCpu" type="text" name="reqCpu" [(ngModel)]="formModel.reqCpu" placeholder="2 ГГц, два ядра" />
+              <label for="genre">Жанр</label>
+              <select id="genre" name="genre" [(ngModel)]="formModel.genre" required>
+                <option value="sim">Симулятор</option>
+                <option value="adventure">Приключение</option>
+                <option value="puzzle">Головоломка</option>
+              </select>
             </div>
+
             <div class="field">
-              <label for="reqRam">Оперативная память</label>
-              <input id="reqRam" type="text" name="reqRam" [(ngModel)]="formModel.reqRam" placeholder="4 ГБ" />
+              <label for="price">Цена (₽)</label>
+              <input
+                id="price"
+                type="number"
+                name="price"
+                [(ngModel)]="formModel.price"
+                #priceCtrl="ngModel"
+                required
+                min="1"
+                placeholder="399"
+              />
+              @if (priceCtrl.invalid && (priceCtrl.touched || gameForm.submitted)) {
+                <span class="field-error">Укажите цену больше 0</span>
+              }
             </div>
+
             <div class="field">
-              <label for="reqDisk">Место на диске</label>
-              <input id="reqDisk" type="text" name="reqDisk" [(ngModel)]="formModel.reqDisk" placeholder="2 ГБ" />
+              <label for="ageRating">Возрастное ограничение</label>
+              <select id="ageRating" name="ageRating" [(ngModel)]="formModel.ageRating" required>
+                <option value="0+">0+</option>
+                <option value="6+">6+</option>
+                <option value="12+">12+</option>
+                <option value="16+">16+</option>
+                <option value="18+">18+</option>
+              </select>
             </div>
           </div>
-        </div>
 
-        <label class="checkbox-hit">
-          <input type="checkbox" name="isHit" [(ngModel)]="formModel.isHit" />
-          <span>Показывать в блоке «Хиты недели»</span>
-        </label>
+          <div class="field">
+            <label for="image">Картинка (путь в /images/...)</label>
+            <input
+              id="image"
+              type="text"
+              name="image"
+              list="game-images"
+              [(ngModel)]="formModel.image"
+              #imageCtrl="ngModel"
+              required
+              placeholder="/images/stardew.jpg"
+            />
+            <datalist id="game-images">
+              <option value="/images/stardew.jpg"></option>
+              <option value="/images/sims4.jpg"></option>
+              <option value="/images/coffeetalk.jpg"></option>
+              <option value="/images/slime.jpg"></option>
+              <option value="/images/spiritfarer.jpg"></option>
+              <option value="/images/shorthike.jpg"></option>
+              <option value="/images/ittakestwo.jpg"></option>
+              <option value="/images/unpacking.jpg"></option>
+              <option value="/images/portal2.jpg"></option>
+            </datalist>
+            @if (imageCtrl.invalid && (imageCtrl.touched || gameForm.submitted)) {
+              <span class="field-error">Укажите путь к обложке</span>
+            }
+          </div>
 
-        <div class="form-actions">
-          <button type="submit" class="btn" [disabled]="saving()">
-            {{ editingId() ? 'Сохранить изменения' : 'Добавить игру' }}
-          </button>
-          @if (editingId()) {
-            <button type="button" class="btn btn-outline" (click)="cancelEdit(gameForm)">
-              Отмена
-            </button>
-          }
-        </div>
-      </form>
-    </div>
+          <div class="field">
+            <label for="shortDesc">Короткое описание</label>
+            <input
+              id="shortDesc"
+              type="text"
+              name="shortDesc"
+              [(ngModel)]="formModel.shortDesc"
+              #shortDescCtrl="ngModel"
+              required
+              minlength="10"
+              placeholder="Пара предложений для карточки игры"
+            />
+            @if (shortDescCtrl.invalid && (shortDescCtrl.touched || gameForm.submitted)) {
+              <span class="field-error">Короткое описание должно быть не менее 10 символов</span>
+            }
+          </div>
 
-    <div class="games-list-block">
-      <h2>Список игр ({{ gamesService.games().length }})</h2>
+          <div class="field">
+            <label for="description">Полное описание</label>
+            <textarea
+              id="description"
+              name="description"
+              rows="3"
+              [(ngModel)]="formModel.description"
+              #descCtrl="ngModel"
+              required
+              minlength="10"
+              placeholder="Подробное описание сюжета и особенностей"
+            ></textarea>
+            @if (descCtrl.invalid && (descCtrl.touched || gameForm.submitted)) {
+              <span class="field-error">Полное описание должно быть не менее 10 символов</span>
+            }
+          </div>
 
-      @if (gamesService.loading()) {
-        <p class="page-subtitle">Загружаем список игр...</p>
-      } @else if (gamesService.error()) {
-        <div class="alert-error">
-          <span>{{ gamesService.error() }}</span>
-          <button type="button" class="btn btn-small btn-outline" (click)="gamesService.loadGames()">
-            Повторить
-          </button>
-        </div>
-      } @else {
-        <div class="games-list">
-          @for (game of gamesService.games(); track game.id) {
-            <div class="game-row">
-              <img [src]="game.image" [alt]="game.title" class="game-thumb">
+          <div class="field">
+            <label for="featuresText">Что вас ждёт (каждый пункт с новой строки)</label>
+            <textarea
+              id="featuresText"
+              name="featuresText"
+              rows="3"
+              [(ngModel)]="formModel.featuresText"
+              placeholder="1. Открытый мир&#10;2. Кооператив на двоих"
+            ></textarea>
+          </div>
 
-              <div class="game-meta">
-                <span
-                  class="badge"
-                  [class.badge-lavender]="game.genre === 'adventure'"
-                  [class.badge-mint]="game.genre === 'puzzle'"
-                >
-                  {{ gamesService.getGenreLabel(game.genre, game.genreLabel) }}
-                </span>
-                <h3>
-                  <a [routerLink]="['/game', game.id]">{{ game.title }}</a>
-                </h3>
-                <p class="game-price">{{ game.price | currency:'RUB':'symbol-narrow':'1.0-0' }}</p>
+          <div class="field">
+            <label for="screenshotsText">Скриншоты (пути с новой строки или через запятую)</label>
+            <textarea
+              id="screenshotsText"
+              name="screenshotsText"
+              rows="2"
+              [(ngModel)]="formModel.screenshotsText"
+              placeholder="/images/shot1.jpg&#10;/images/shot2.jpg"
+            ></textarea>
+          </div>
+
+          <div class="req-block">
+            <span class="req-title">Системные требования</span>
+            <div class="form-grid">
+              <div class="field">
+                <label for="reqOs">ОС</label>
+                <input id="reqOs" type="text" name="reqOs" [(ngModel)]="formModel.reqOs" placeholder="Windows 10" />
               </div>
-
-              <div class="game-actions">
-                <button type="button" class="btn btn-outline btn-small" (click)="startEdit(game)">
-                  Редактировать
-                </button>
-                <button
-                  type="button"
-                  class="btn btn-danger btn-small"
-                  (click)="deleteGame(game, gameForm)"
-                >
-                  Удалить
-                </button>
+              <div class="field">
+                <label for="reqCpu">Процессор</label>
+                <input id="reqCpu" type="text" name="reqCpu" [(ngModel)]="formModel.reqCpu" placeholder="2 ГГц, два ядра" />
+              </div>
+              <div class="field">
+                <label for="reqRam">Оперативная память</label>
+                <input id="reqRam" type="text" name="reqRam" [(ngModel)]="formModel.reqRam" placeholder="4 ГБ" />
+              </div>
+              <div class="field">
+                <label for="reqDisk">Место на диске</label>
+                <input id="reqDisk" type="text" name="reqDisk" [(ngModel)]="formModel.reqDisk" placeholder="2 ГБ" />
               </div>
             </div>
-          }
+          </div>
+
+          <label class="checkbox-hit">
+            <input type="checkbox" name="isHit" [(ngModel)]="formModel.isHit" />
+            <span>Показывать в блоке «Хиты недели»</span>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn" [disabled]="saving()">
+              {{ editingId() ? 'Сохранить изменения' : 'Добавить игру' }}
+            </button>
+            @if (editingId()) {
+              <button type="button" class="btn btn-outline" (click)="cancelEdit(gameForm)">
+                Отмена
+              </button>
+            }
+          </div>
+        </form>
+      </div>
+
+      <div class="games-list-block">
+        <h2>Список игр ({{ gamesService.games().length }})</h2>
+
+        @if (gamesService.loading()) {
+          <p class="page-subtitle">Загружаем список игр...</p>
+        } @else if (gamesService.error()) {
+          <div class="alert-error">
+            <span>{{ gamesService.error() }}</span>
+            <button type="button" class="btn btn-small btn-outline" (click)="gamesService.loadGames()">
+              Повторить
+            </button>
+          </div>
+        } @else {
+          <div class="games-list">
+            @for (game of gamesService.games(); track game.id) {
+              <div class="game-row">
+                <img [src]="game.image" [alt]="game.title" class="game-thumb">
+
+                <div class="game-meta">
+                  <span
+                    class="badge"
+                    [class.badge-lavender]="game.genre === 'adventure'"
+                    [class.badge-mint]="game.genre === 'puzzle'"
+                  >
+                    {{ gamesService.getGenreLabel(game.genre, game.genreLabel) }}
+                  </span>
+                  <h3>
+                    <a [routerLink]="['/game', game.id]">{{ game.title }}</a>
+                  </h3>
+                  <p class="game-price">{{ game.price | currency:'RUB':'symbol-narrow':'1.0-0' }}</p>
+                </div>
+
+                <div class="game-actions">
+                  <button type="button" class="btn btn-outline btn-small" (click)="startEdit(game)">
+                    Редактировать
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-danger btn-small"
+                    (click)="deleteGame(game, gameForm)"
+                  >
+                    Удалить
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    @if (activeTab() === 'orders') {
+      <div class="orders-block">
+        <div class="orders-head">
+          <h2>Заказы покупателей ({{ orders().length }})</h2>
+          <button type="button" class="btn btn-outline btn-small" (click)="loadOrders()">
+            Обновить
+          </button>
         </div>
-      }
-    </div>
+
+        @if (ordersLoading()) {
+          <p class="page-subtitle">Загружаем заказы...</p>
+        } @else if (ordersError()) {
+          <div class="alert-error">
+            <span>{{ ordersError() }}</span>
+            <button type="button" class="btn btn-small btn-outline" (click)="loadOrders()">
+              Повторить
+            </button>
+          </div>
+        } @else if (orders().length === 0) {
+          <div class="manage-card">
+            <p class="page-subtitle">Пока никто ничего не заказал.</p>
+          </div>
+        } @else {
+          <div class="orders-list">
+            @for (order of orders(); track order.id) {
+              <div class="order-card">
+                <div class="order-top">
+                  <div>
+                    <h3>{{ order.username }}</h3>
+                    <p class="order-email">{{ order.email }}</p>
+                  </div>
+                  <div class="order-meta">
+                    <span class="badge badge-lavender">{{ order.paymentMethod }}</span>
+                    <span class="order-date">{{ order.createdAt | date:'dd.MM.yyyy HH:mm' }}</span>
+                  </div>
+                </div>
+
+                <ul class="order-items">
+                  @for (item of order.items; track item.id) {
+                    <li>
+                      <span>{{ item.title }}</span>
+                      <strong>{{ item.price | currency:'RUB':'symbol-narrow':'1.0-0' }}</strong>
+                    </li>
+                  }
+                </ul>
+
+                <div class="order-total">
+                  Итого: {{ order.total | currency:'RUB':'symbol-narrow':'1.0-0' }}
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
   </div>
 </section>

@@ -1,10 +1,12 @@
 import { computed, effect, inject, Service, signal } from '@angular/core';
 import { Game } from '../interfaces/interfaces';
+import { HTTPService } from './http.service';
 import { UserService } from './user.service';
 
 @Service()
 export class CartService {
   private userService = inject(UserService);
+  private httpService = inject(HTTPService);
 
   public readonly items = signal<Game[]>([]);
   public readonly cartCount = computed(() => this.items().length);
@@ -15,27 +17,21 @@ export class CartService {
   constructor() {
     effect(() => {
       const user = this.userService.userSignal();
-      this.items.set(user ? this.load(user.id) : []);
+      if (!user) {
+        this.items.set([]);
+        return;
+      }
+      this.httpService.getCart(user.id).subscribe({
+        next: (games) => this.items.set(games),
+        error: () => this.items.set([]),
+      });
     });
-  }
-
-  private storageKey(userId: string): string {
-    return `cplay_cart_${userId}`;
-  }
-
-  private load(userId: string): Game[] {
-    try {
-      const raw = localStorage.getItem(this.storageKey(userId));
-      return raw ? (JSON.parse(raw) as Game[]) : [];
-    } catch {
-      return [];
-    }
   }
 
   private save(items: Game[]): void {
     const user = this.userService.userSignal();
     if (user) {
-      localStorage.setItem(this.storageKey(user.id), JSON.stringify(items));
+      this.httpService.saveCart(user.id, items).subscribe();
     }
   }
 

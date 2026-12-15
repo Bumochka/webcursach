@@ -307,5 +307,100 @@
       }
     }
   ],
+  "carts": [
+    {
+      "id": "2B-Tr3I5aKU",
+      "items": [
+        {
+          "id": "7",
+          "title": "It Takes Two",
+          "genre": "adventure",
+          "genreLabel": "Приключение",
+          "price": 599,
+          "oldPrice": 1199,
+          "discount": 50,
+          "image": "/images/ittakestwo.jpg",
+          "isHit": true,
+          "rating": 5,
+          "reviewsCount": 21500,
+          "ageRating": "12+",
+          "mode": "Кооператив (2 игрока)",
+          "shortDesc": "Лучшее кооперативное приключение для двоих: решайте изобретательные головоломки и спасайте отношения Коди и Мэй.",
+          "description": "It Takes Two — яркая история, созданная специально для совместного прохождения. На каждом уровне герои получают новые необычные способности, которые работают только в паре, превращая игру в бесконечный калейдоскоп жанров.",
+          "features": [
+            "1. Уникальные совместные механики на каждом новом этапе",
+            "2. Десятки весёлых мини-игр для дружеского соревнования",
+            "3. Бесплатный Friend's Pass для приглашения второго игрока"
+          ],
+          "screenshots": [
+            "/images/shot1.jpg",
+            "/images/shot2.jpg",
+            "/images/shot3.jpg"
+          ],
+          "requirements": {
+            "os": "Windows 8.1 / 10 (64-bit)",
+            "cpu": "Intel Core i3-2100T",
+            "ram": "8 ГБ",
+            "disk": "50 ГБ"
+          }
+        }
+      ]
+    }
+  ],
+  "orders": [
+    {
+      "id": "lw2iaMUeXj0",
+      "userId": "2",
+      "username": "Обычный игрок",
+      "email": "user@c-play.ru",
+      "paymentMethod": "Банковская карта",
+      "items": [
+        {
+          "id": "2",
+          "title": "The Sims 4",
+          "price": 999
+        }
+      ],
+      "total": 999,
+      "createdAt": "2026-12-14T16:47:13.129Z"
+    },
+    {
+      "id": "SP71aqNeVH8",
+      "userId": "2",
+      "username": "Обычный игрок",
+      "email": "user@c-play.ru",
+      "paymentMethod": "Банковская карта",
+      "items": [
+        {
+          "id": "2",
+          "title": "The Sims 4",
+          "price": 999
+        },
+        {
+          "id": "3",
+          "title": "Coffee Talk",
+          "price": 349
+        }
+      ],
+      "total": 1348,
+      "createdAt": "2026-12-14T16:52:01.933Z"
+    },
+    {
+      "id": "cqJIN9q3ftk",
+      "userId": "1",
+      "username": "Admin",
+      "email": "admin@c-play.ru",
+      "paymentMethod": "СБП",
+      "items": [
+        {
+          "id": "2",
+          "title": "The Sims 4",
+          "price": 999
+        }
+      ],
+      "total": 999,
+      "createdAt": "2026-12-14T16:52:50.622Z"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

@@ -4,14 +4,14 @@ import {
   Cookies,
   Get,
   Headers,
-  NotFoundException,
-  Post,
+  NotFoundException, Param,
+  Post, Put,
   Query,
   Res,
 } from '@nestjs/common';
 import type { Response } from 'express';
 import { DatabaseService } from '../shared/database/database.service';
-import type { UserDbRecord } from '../shared/database/models';
+import type { GameDbRecord, UserDbRecord } from '../shared/database/models';
 import type { CreateUserRequest, LoginRequest } from './dto/models';
 import { SESSION_COOKIE, UsersService } from './users.service';
 
@@ -56,7 +56,9 @@ export class UsersController {
     @Body() requestData: CreateUserRequest,
     @Res({ passthrough: true }) response: Response,
   ) {
-    const existingUser = await this.databaseService.getUserByEmail(requestData.email);
+    const existingUser = await this.databaseService.getUserByEmail(
+      requestData.email,
+    );
     if (existingUser) {
       return {
         status: 400,
@@ -116,5 +118,14 @@ export class UsersController {
       email: user.email,
       role: user.role ?? 'user',
     };
+  }
+  @Get(':id/cart')
+  getCart(@Param('id') id: string) {
+    return this.databaseService.getCart(id);
+  }
+  @Put(':id/cart')
+  saveCart(
+    @Param('id') id: string, @Body() body: { items: GameDbRecord[] }) {
+    return this.databaseService.saveCart(id, body.items ?? []);
   }
 }

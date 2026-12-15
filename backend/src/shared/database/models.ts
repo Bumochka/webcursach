@@ -35,3 +35,20 @@ export interface UserDbRecord {
   password: string;
   role?: 'admin' | 'user';
 }
+
+export interface OrderItemDbRecord {
+  id: string;
+  title: string;
+  price: number;
+}
+
+export interface OrderDbRecord {
+  id: string;
+  userId: string;
+  username: string;
+  email: string;
+  paymentMethod: string;
+  items: OrderItemDbRecord[];
+  total: number;
+  createdAt: string;
+}

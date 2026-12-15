@@ -1,9 +1,10 @@
-import { CurrencyPipe } from '@angular/common';
+import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { Game, GameGenre, NewGame } from '../../shared/interfaces/interfaces';
+import { Game, GameGenre, NewGame, Order } from '../../shared/interfaces/interfaces';
 import { GamesService } from '../../shared/services/games.service';
+import { HTTPService } from '../../shared/services/http.service';
 
 interface GameFormModel {
   title: string;
@@ -43,21 +44,53 @@ function createEmptyFormModel(): GameFormModel {
 
 @Component({
   selector: 'app-manage',
-  imports: [FormsModule, RouterLink, CurrencyPipe],
+  imports: [FormsModule, RouterLink, CurrencyPipe, DatePipe],
   templateUrl: './manage.html',
   styleUrl: './manage.css',
 })
 export class Manage implements OnInit {
   public gamesService = inject(GamesService);
+  private httpService = inject(HTTPService);
 
+  public activeTab = signal<'games' | 'orders'>('games');
   public formModel: GameFormModel = createEmptyFormModel();
   public editingId = signal<string | null>(null);
   public actionError = signal('');
   public successMessage = signal('');
   public saving = signal(false);
 
+  public orders = signal<Order[]>([]);
+  public ordersLoading = signal(false);
+  public ordersError = signal('');
+
   ngOnInit(): void {
     this.gamesService.loadGames();
+    this.loadOrders();
+  }
+
+  public setTab(tab: 'games' | 'orders'): void {
+    this.activeTab.set(tab);
+    if (tab === 'orders') {
+      this.loadOrders();
+    }
+  }
+
+  public loadOrders(): void {
+    this.ordersLoading.set(true);
+    this.ordersError.set('');
+
+    this.httpService.getOrders().subscribe({
+      next: (data) => {
+        this.orders.set(data);
+        this.ordersLoading.set(false);
+      },
+      error: (err) => {
+        this.ordersError.set(
+          this.gamesService.formatServerError(err, 'Не удалось загрузить заказы'),
+        );
+        this.ordersLoading.set(false);
+      },
+    });
   }
 
   public onSubmit(gameForm: NgForm): void {

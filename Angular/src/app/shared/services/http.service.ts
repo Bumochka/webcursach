@@ -1,8 +1,8 @@
 import { inject, Service } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '../../../environments/environment.development';
-import { AuthResponse, AuthUser, Game, NewGame, NewUser } from '../interfaces/interfaces';
+import { environment } from '../../../environments/environment';
+import { AuthResponse, AuthUser, Game, NewGame, NewOrder, NewUser, Order } from '../interfaces/interfaces';
 
 @Service()
 export class HTTPService {
@@ -49,9 +49,27 @@ export class HTTPService {
     return this.http.put<Game>(`${this.apiUrl}/games/${encodeURIComponent(id)}`, game);
   }
 
+  public getCart(userId: string): Observable<Game[]> {
+    return this.http.get<Game[]>(`${this.apiUrl}/users/${encodeURIComponent(userId)}/cart`);
+  }
+
+  public saveCart(userId: string, items: Game[]): Observable<Game[]> {
+    return this.http.put<Game[]>(`${this.apiUrl}/users/${encodeURIComponent(userId)}/cart`, {
+      items,
+    });
+  }
+
   public deleteGame(id: string): Observable<{ message: string; id: string }> {
     return this.http.delete<{ message: string; id: string }>(
       `${this.apiUrl}/games/${encodeURIComponent(id)}`,
     );
+  }
+
+  public getOrders(): Observable<Order[]> {
+    return this.http.get<Order[]>(`${this.apiUrl}/orders`);
+  }
+
+  public createOrder(order: NewOrder): Observable<Order> {
+    return this.http.post<Order>(`${this.apiUrl}/orders`, order);
   }
 }

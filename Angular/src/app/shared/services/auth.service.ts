@@ -40,6 +40,6 @@ export class AuthService {
 
   public logout(): void {
     this.userService.clearUser();
-    this.router.navigate(['/login']);
+    this.router.navigate(['/']);
   }
 }

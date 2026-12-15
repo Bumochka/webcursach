@@ -57,3 +57,22 @@ export interface AuthResponse {
   role?: 'admin' | 'user';
   user?: User;
 }
+
+export interface OrderItem {
+  id: string;
+  title: string;
+  price: number;
+}
+
+export interface Order {
+  id: string;
+  userId: string;
+  username: string;
+  email: string;
+  paymentMethod: string;
+  items: OrderItem[];
+  total: number;
+  createdAt: string;
+}
+
+export type NewOrder = Omit<Order, 'id' | 'createdAt'>;

@@ -14,18 +14,25 @@
         Корзина: <span>{{ cartService.cartCount() }}</span>
       </button>
 
-      <div class="profile-dropdown" appDropdown #menu="appDropdown">
-        <button class="profile-btn" type="button">
-          {{ user()?.username || 'Профиль' }} ▾
-        </button>
+      @if (user()) {
+        <div class="profile-dropdown" appDropdown #menu="appDropdown">
+          <button class="profile-btn" type="button">
+            {{ user()!.username }} ▾
+          </button>
 
-        <div class="dropdown-menu" (click)="$event.stopPropagation()">
-          @if (authService.isAdmin()) {
-            <a routerLink="/manage" (click)="menu.close()">Управление играми</a>
-          }
-          <button type="button" class="logout-btn" (click)="menu.close(); logout()">Выйти</button>
+          <div class="dropdown-menu" (click)="$event.stopPropagation()">
+            @if (authService.isAdmin()) {
+              <a routerLink="/manage" (click)="menu.close()">Управление играми</a>
+            }
+            <button type="button" class="logout-btn" (click)="menu.close(); logout()">Выйти</button>
+          </div>
         </div>
-      </div>
+      } @else {
+        <div class="guest-links">
+          <a routerLink="/login" class="btn btn-outline btn-small">Войти</a>
+          <a routerLink="/register" class="btn btn-small">Регистрация</a>
+        </div>
+      }
     </nav>
   </div>
 </header>
@@ -34,7 +41,15 @@
   <div class="modal-backdrop" (click)="closeModal()">
     <div class="modal-box" (click)="$event.stopPropagation()">
       <div class="modal-head">
-        <h3>{{ activeModal() === 'cart' ? 'Корзина' : 'Избранное' }}</h3>
+        <h3>
+          @if (activeModal() === 'favorites') {
+            Избранное
+          } @else if (checkoutStep()) {
+            Оплата заказа
+          } @else {
+            Корзина
+          }
+        </h3>
         <button type="button" class="modal-close" (click)="closeModal()">✕</button>
       </div>
 
@@ -43,6 +58,157 @@
           <div class="modal-success">{{ orderMessage() }}</div>
         } @else if (cartService.items().length === 0) {
           <p class="modal-empty">В корзине пока пусто.</p>
+        } @else if (checkoutStep()) {
+          <form #payForm="ngForm" (ngSubmit)="submitPayment(payForm)" class="pay-form">
+            <div class="pay-summary">
+              <span>К оплате ({{ cartService.cartCount() }} игр):</span>
+              <strong>{{ cartService.totalPrice() | currency:'RUB':'symbol-narrow':'1.0-0' }}</strong>
+            </div>
+
+            <div class="pay-field">
+              <label for="deliveryEmail">Email для получения ключей</label>
+              <input
+                id="deliveryEmail"
+                type="email"
+                name="deliveryEmail"
+                [(ngModel)]="deliveryEmail"
+                #emailCtrl="ngModel"
+                required
+                email
+                placeholder="example@mail.ru"
+              />
+              @if (emailCtrl.invalid && (emailCtrl.touched || payForm.submitted)) {
+                <span class="pay-error">Введите корректный email</span>
+              }
+            </div>
+
+            <div class="pay-field">
+              <span class="pay-label">Способ оплаты</span>
+              <div class="pay-methods">
+                <label class="pay-option" [class.selected]="paymentMethod === 'Банковская карта'">
+                  <input type="radio" name="paymentMethod" value="Банковская карта" [(ngModel)]="paymentMethod">
+                  <span>Банковская карта</span>
+                </label>
+                <label class="pay-option" [class.selected]="paymentMethod === 'СБП'">
+                  <input type="radio" name="paymentMethod" value="СБП" [(ngModel)]="paymentMethod">
+                  <span>СБП (по телефону)</span>
+                </label>
+                <label class="pay-option" [class.selected]="paymentMethod === 'ЮMoney'">
+                  <input type="radio" name="paymentMethod" value="ЮMoney" [(ngModel)]="paymentMethod">
+                  <span>ЮMoney</span>
+                </label>
+              </div>
+            </div>
+
+            @if (paymentMethod === 'Банковская карта') {
+              <div class="pay-field">
+                <label for="cardNumber">Номер карты</label>
+                <input
+                  id="cardNumber"
+                  type="text"
+                  name="cardNumber"
+                  [(ngModel)]="cardNumber"
+                  #cardNumCtrl="ngModel"
+                  required
+                  minlength="16"
+                  maxlength="19"
+                  placeholder="0000 0000 0000 0000"
+                />
+                @if (cardNumCtrl.invalid && (cardNumCtrl.touched || payForm.submitted)) {
+                  <span class="pay-error">Введите номер карты (16 цифр)</span>
+                }
+              </div>
+
+              <div class="pay-row">
+                <div class="pay-field">
+                  <label for="cardExpiry">Срок (ММ/ГГ)</label>
+                  <input
+                    id="cardExpiry"
+                    type="text"
+                    name="cardExpiry"
+                    [(ngModel)]="cardExpiry"
+                    #expCtrl="ngModel"
+                    required
+                    minlength="4"
+                    maxlength="5"
+                    placeholder="12/28"
+                  />
+                  @if (expCtrl.invalid && (expCtrl.touched || payForm.submitted)) {
+                    <span class="pay-error">Укажите срок</span>
+                  }
+                </div>
+
+                <div class="pay-field">
+                  <label for="cardCvc">CVC</label>
+                  <input
+                    id="cardCvc"
+                    type="password"
+                    name="cardCvc"
+                    [(ngModel)]="cardCvc"
+                    #cvcCtrl="ngModel"
+                    required
+                    minlength="3"
+                    maxlength="3"
+                    placeholder="123"
+                  />
+                  @if (cvcCtrl.invalid && (cvcCtrl.touched || payForm.submitted)) {
+                    <span class="pay-error">3 цифры</span>
+                  }
+                </div>
+              </div>
+            }
+
+            @if (paymentMethod === 'СБП') {
+              <div class="pay-field">
+                <label for="sbpPhone">Номер телефона для СБП</label>
+                <input
+                  id="sbpPhone"
+                  type="text"
+                  name="sbpPhone"
+                  [(ngModel)]="sbpPhone"
+                  #phoneCtrl="ngModel"
+                  required
+                  minlength="10"
+                  placeholder="+7 999 000-00-00"
+                />
+                @if (phoneCtrl.invalid && (phoneCtrl.touched || payForm.submitted)) {
+                  <span class="pay-error">Введите номер телефона</span>
+                }
+              </div>
+            }
+
+            @if (paymentMethod === 'ЮMoney') {
+              <div class="pay-field">
+                <label for="yoomoneyWallet">Номер кошелька ЮMoney</label>
+                <input
+                  id="yoomoneyWallet"
+                  type="text"
+                  name="yoomoneyWallet"
+                  [(ngModel)]="yoomoneyWallet"
+                  #walletCtrl="ngModel"
+                  required
+                  minlength="6"
+                  placeholder="410010000000000"
+                />
+                @if (walletCtrl.invalid && (walletCtrl.touched || payForm.submitted)) {
+                  <span class="pay-error">Введите номер кошелька</span>
+                }
+              </div>
+            }
+
+            @if (orderError()) {
+              <div class="modal-warning">{{ orderError() }}</div>
+            }
+
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline btn-small" (click)="backToCart()">
+                Назад
+              </button>
+              <button type="submit" class="btn btn-small" [disabled]="ordering()">
+                {{ ordering() ? 'Оплата...' : 'Оплатить ' + (cartService.totalPrice() | currency:'RUB':'symbol-narrow':'1.0-0') }}
+              </button>
+            </div>
+          </form>
         } @else {
           <div class="modal-list">
             @for (item of cartService.items(); track item.id) {
@@ -63,6 +229,16 @@
             }
           </div>
 
+          @if (authWarning()) {
+            <div class="modal-warning">
+              <p>Чтобы оплатить заказ, нужно зарегистрироваться или войти в аккаунт.</p>
+              <div class="modal-warning-actions">
+                <a routerLink="/register" class="btn btn-small" (click)="closeModal()">Зарегистрироваться</a>
+                <a routerLink="/login" class="btn btn-outline btn-small" (click)="closeModal()">Войти</a>
+              </div>
+            </div>
+          }
+
           <div class="modal-footer">
             <p class="modal-total">
               Итого: {{ cartService.totalPrice() | currency:'RUB':'symbol-narrow':'1.0-0' }}
@@ -71,7 +247,7 @@
               <button type="button" class="btn btn-outline btn-small" (click)="cartService.clearCart()">
                 Очистить
               </button>
-              <button type="button" class="btn btn-small" (click)="checkout()">
+              <button type="button" class="btn btn-small" (click)="startCheckout()">
                 Оформить заказ
               </button>
             </div>

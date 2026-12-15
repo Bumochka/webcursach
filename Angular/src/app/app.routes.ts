@@ -9,7 +9,6 @@ import { GameDetail } from './page/game-detail/game-detail';
 import { Home } from './page/home/home';
 import { Manage } from './page/manage/manage';
 import { adminGuard } from './shared/services/admin.guard';
-import { authGuard } from './shared/services/auth.guard';
 
 export const routes: Routes = [
   {
@@ -25,7 +24,6 @@ export const routes: Routes = [
   {
     path: '',
     component: MainLayout,
-    canActivate: [authGuard],
     children: [
       { path: '', component: Home },
       { path: 'catalog', component: Catalog },
