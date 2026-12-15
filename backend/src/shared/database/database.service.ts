@@ -3,7 +3,7 @@ import { GameDbRecord, OrderDbRecord, UserDbRecord } from './models';
 
 @Injectable()
 export class DatabaseService {
-  private readonly jsonServerIP = 'http://localhost:3001';
+  private readonly jsonServerIP = 'http://127.0.0.1:3001';
 
   public async createUser(user: UserDbRecord): Promise<UserDbRecord> {
     const response = await fetch(`${this.jsonServerIP}/users`, {

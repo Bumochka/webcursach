@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: webcursach
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev --prefix Angular && npm run build --prefix Angular && npm ci --include=dev --prefix backend && npm run build --prefix backend
+    startCommand: npm run start:render --prefix backend
+    envVars:
+      - key: NODE_VERSION
+        value: 24.21.0
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
